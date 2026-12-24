@@ -361,8 +361,7 @@ async function dismissCard($: Api, id: string): Promise<void> {
 }
 
 /**
- * Translates assistant response text blocks asynchronously (Option B) while keeping
- * the stored conversation transcript in English for optimal multi-turn token usage.
+ * Translates assistant response text blocks asynchronously for UI display.
  */
 async function translateResponseAsync($: Api, texts: string[], cfg: BridgeConfig): Promise<void> {
   const model = activeModel(cfg)
@@ -487,7 +486,7 @@ function formatStatus(cfg: BridgeConfig, st: BridgeStatus): string {
   const lines = [
     `zh-en-bridge: ${cfg.enabled ? 'ON' : 'OFF'}`,
     `  backend : ${cfg.backend} (${activeModel(cfg)})${cfg.backend === 'agy' ? ' [persistent warm daemon]' : ''}`,
-    `  mode    : ${cfg.mode}${cfg.mode === 'ui' ? ' (Option B: 历史保持英文，仅展示中文)' : ''}`,
+    `  mode    : ${cfg.mode}`,
     `  reply-en: ${cfg.forceEnglishReply ? 'on' : 'off'}`,
     `  stats   : in=${st.inCount}, out=${st.outCount}${st.lastDurationMs !== null ? `, last=${st.lastDurationMs}ms` : ''}`,
     `  in-place: ${assistantRenderRewritable ? 'detected' : 'fallback (Placed card)'}`,
@@ -597,7 +596,7 @@ export const register: Register = on => {
     return ran
   })
 
-  // Option B primary display: rewrite AssistantMessage props in-place when supported by surface.
+  // Primary display: rewrite AssistantMessage props in-place when supported by surface.
   on('ui.render', { component: 'AssistantMessage' }, async ($, e, next) => {
     const cfg = await read($, config)
     const tr = await read($, translations)
@@ -657,7 +656,7 @@ export const register: Register = on => {
     return next(e)
   })
 
-  // Option B inline card display (for Placed mode or surfaces where AssistantMessage isn't rewritable).
+  // Inline card display (for Placed mode or surfaces where AssistantMessage isn't rewritable).
   on('ui.render', { component: 'Placed' }, async ($, e, next) => {
     if (e.props.plugin !== PLUGIN || typeof e.props.id !== 'string') return next(e)
     const tr = await read($, translations)

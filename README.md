@@ -8,7 +8,6 @@
 
 - **输入侧（中 → 英）**：拦截用户输入，自动用最轻最快的本地 CLI 模型将中文 prompt 翻译为简洁英文再喂给 Claude。
 - **输出侧（英 → 中）**：拦截模型回复中的 `text` 正文块，**自动跳过 `thinking` / `redacted_thinking` / `tool_use` 和子代理消息**，异步翻译回中文展示。
-- **底层历史保持纯英文（默认方案 B）**：不改写底层 conversation transcript，多轮对话不破坏 Prompt Cache，后续轮次输入 Token 消耗也保持最低。
 
 ---
 
@@ -22,7 +21,7 @@
   - **`codex`（备选）**：封装 `codex exec -m gpt-6-luna -c model_reasoning_effort="low" --ignore-user-config --ignore-rules --ephemeral --skip-git-repo-check -s read-only --color never --json`，自动关闭 `stdin` 防止阻塞。
   - **`haiku`（极速内置）**：通过 Claude Code 原生 `$.model.complete` 调用 `haiku`，无需任何外部进程，延迟约 **1 秒**（消耗极少量 Claude Haiku 额度）。
 - **多端自适应展示**：
-  - 默认 `ui` 模式：优先通过 `ui.render` 拦截 `AssistantMessage` 原地替换为中文；若当前端不支持原地替换，自动回退为回复下方的可收起 `Placed` 中文译文卡片（底层历史仍保持英文）。
+  - 默认 `ui` 模式：优先在界面层原地替换为中文；若当前端不支持原地替换，自动回退为回复下方的可收起中文译文卡片。
   - 支持 `placed`（固定英文 + 中文双语对照卡片）与 `rewrite`（直接改写消息正文块）模式切换。
 - **防卡顿与容错**：内置长文本安全分块（避免 Windows 命令行长度限制）、200 条 LRU 内存缓存、防重复翻译，以及翻译失败/超时自动降级透传原文，绝不阻塞正常对话。
 
@@ -42,8 +41,8 @@ Claude 模型推理（thinking / tool_use / text）
   ▼  session.append { door: 'response' }
 仅提取 block.type === 'text'（跳过 thinking / tool_use / 子代理）
   │
-  ├──▶ 底层 Transcript 保持纯英文（保 Prompt Cache、省多轮输入 Token）
-  └──▶ 异步调用轻量模型英译中 ──▶ ui.render 原地替换或 Placed 中文译文卡片
+  ▼
+异步调用轻量模型英译中 ──▶ 界面层原地替换或中文译文卡片展示
 ```
 
 ---
@@ -143,9 +142,9 @@ claude plugin install zh-en-bridge@local-mods
 | `/zh backend haiku` | 切换为内置 `haiku`（`$.model.complete`，最快约 1 秒） |
 | `/zh model <model-id>` | 修改当前后端使用的轻量模型（如 `gemini-4-hydrogen-low`、`gemini-helium-low`、`gpt-6-luna`、`haiku`） |
 | `/zh daemon status \| restart \| stop` | 查看、重启或停止 `agy` 常驻预热守护进程 |
-| `/zh mode ui` | 默认模式（方案 B）：历史保持英文，优先原地替换展示，不支持时自动回退为译文卡片 |
-| `/zh mode placed` | 双语模式：历史保持英文，始终在英文回复下方显示可收起的中文译文卡片 |
-| `/zh mode rewrite` | 直接改写模式：在 `session.append` 中将正文块直接替换为中文 |
+| `/zh mode ui` | 默认模式：优先原地替换展示，不支持时自动回退为译文卡片 |
+| `/zh mode placed` | 双语模式：始终在英文回复下方显示可收起的中文译文卡片 |
+| `/zh mode rewrite` | 直接改写模式：将模型返回的正文块直接替换为中文 |
 | `/zh reply-en on \| off` | 若你的 `CLAUDE.md` 强制要求中文回复，开启后会在英文输入末尾附加简短提示让 Claude 保持英文输出以省输出 Token（默认 `off`） |
 | `/zh clear` | 清空内存翻译缓存与界面上的译文卡片 |
 

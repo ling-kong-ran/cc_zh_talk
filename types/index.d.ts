@@ -2,9 +2,9 @@ export type TranslatorBackend = 'agy' | 'codex' | 'haiku'
 
 /**
  * Output display mode:
- * - 'ui' (default, Option B): keep transcript in English; rewrite AssistantMessage UI in-place
- *   when supported, otherwise render an inline Placed Chinese card (still keeping history English).
- * - 'placed': keep transcript in English and always show an inline Placed Chinese card.
+ * - 'ui' (default): rewrite AssistantMessage UI in-place when supported,
+ *   otherwise render an inline Placed Chinese card.
+ * - 'placed': always show an inline Placed Chinese card.
  * - 'rewrite': rewrite stored assistant text blocks directly in session.append.
  */
 export type OutputMode = 'ui' | 'placed' | 'rewrite'
