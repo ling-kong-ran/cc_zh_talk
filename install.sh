@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# One-click installer/uninstaller for cczhbridge (zh-en-bridge) Claude Code Mod on macOS / Linux.
+# One-click installer/uninstaller for cc_zh_talk (zh-en-bridge) Claude Code Mod on macOS / Linux.
 # Usage:
 #   bash ./install.sh
 #   bash ./install.sh --uninstall
@@ -29,7 +29,7 @@ if command -v node >/dev/null 2>&1; then
 elif command -v python3 >/dev/null 2>&1; then
   JSON_TOOL="python3"
 else
-  echo "[cczhbridge] Error: Node.js or Python 3 is required to update Claude JSON config files." >&2
+  echo "[cc_zh_talk] Error: Node.js or Python 3 is required to update Claude JSON config files." >&2
   exit 1
 fi
 
@@ -218,16 +218,16 @@ EOF
 }
 
 if [[ "$UNINSTALL" -eq 1 ]]; then
-  echo "[cczhbridge] Uninstalling ${PLUGIN_ID}..."
+  echo "[cc_zh_talk] Uninstalling ${PLUGIN_ID}..."
   rm -rf "$TARGET_DIR" "$CACHE_BASE_DIR"
   run_json_patch "uninstall"
-  echo "[cczhbridge] Uninstalled. Restart Claude CLI / Claude Desktop to take effect."
+  echo "[cc_zh_talk] Uninstalled. Restart Claude CLI / Claude Desktop to take effect."
   exit 0
 fi
 
 PLUGIN_MANIFEST="${SCRIPT_DIR}/.claude-plugin/plugin.json"
 if [[ ! -f "$PLUGIN_MANIFEST" ]]; then
-  echo "[cczhbridge] Error: .claude-plugin/plugin.json not found next to install.sh." >&2
+  echo "[cc_zh_talk] Error: .claude-plugin/plugin.json not found next to install.sh." >&2
   exit 1
 fi
 
@@ -238,7 +238,7 @@ else
 fi
 
 CACHE_DIR="${CACHE_BASE_DIR}/${VERSION}"
-echo "[cczhbridge] Installing ${PLUGIN_ID} (v${VERSION})..."
+echo "[cc_zh_talk] Installing ${PLUGIN_ID} (v${VERSION})..."
 
 for dest in "$TARGET_DIR" "$CACHE_DIR"; do
   rm -rf "$dest"
@@ -258,5 +258,5 @@ elif ! command -v agy >/dev/null 2>&1 && command -v codex >/dev/null 2>&1; then
 fi
 
 echo ""
-echo "[cczhbridge] Installation complete!"
+echo "[cc_zh_talk] Installation complete!"
 echo "Restart Claude CLI or Claude Desktop (Code mode) and run /zh status to check."

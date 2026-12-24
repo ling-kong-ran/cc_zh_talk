@@ -1,8 +1,8 @@
-# cczhbridge (`zh-en-bridge`)
+# cc_zh_talk
 
 [中文文档](README.md)
 
-A native **Claude Code Mod** (works on both **Claude CLI** and **Claude Desktop Code mode**) that translates Chinese prompts into concise English before sending them to Claude—saving input and output tokens—and automatically translates Claude's English responses back into Simplified Chinese while keeping thinking/tool blocks untouched.
+A native **Claude Code Mod** (plugin ID: `zh-en-bridge`, works on both **Claude CLI** and **Claude Desktop Code mode**) that translates Chinese prompts into concise English before sending them to Claude—saving input and output tokens—and automatically translates Claude's English responses back into Simplified Chinese while keeping thinking/tool blocks untouched.
 
 ## Features
 
@@ -21,7 +21,12 @@ A native **Claude Code Mod** (works on both **Claude CLI** and **Claude Desktop 
 
 ### One-Click Install (Recommended)
 
-Clone or download this repository and run the installer from the repository root (backs up `settings.json`, registers the local marketplace, syncs plugin cache, and enables the mod):
+Clone this repository and run the installer from the repository root (backs up `settings.json`, registers the local marketplace, syncs plugin cache, and enables the mod):
+
+```bash
+git clone https://github.com/ling-kong-ran/cc_zh_talk.git
+cd cc_zh_talk
+```
 
 - **Windows (PowerShell)**:
   ```powershell

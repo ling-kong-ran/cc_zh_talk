@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-  One-click installer/uninstaller for cczhbridge (zh-en-bridge) Claude Code Mod on Windows.
+  One-click installer/uninstaller for cc_zh_talk (zh-en-bridge) Claude Code Mod on Windows.
 
 .EXAMPLE
   powershell -ExecutionPolicy Bypass -File .\install.ps1
@@ -84,7 +84,7 @@ function Write-JsonFile {
 }
 
 if ($Uninstall) {
-  Write-Host "[cczhbridge] Uninstalling $PluginId..." -ForegroundColor Cyan
+  Write-Host "[cc_zh_talk] Uninstalling $PluginId..." -ForegroundColor Cyan
 
   if (Test-Path $TargetDir) {
     Remove-Item -Path $TargetDir -Recurse -Force
@@ -122,7 +122,7 @@ if ($Uninstall) {
     }
   }
 
-  Write-Host "[cczhbridge] Uninstalled. Restart Claude CLI / Claude Desktop to take effect." -ForegroundColor Green
+  Write-Host "[cc_zh_talk] Uninstalled. Restart Claude CLI / Claude Desktop to take effect." -ForegroundColor Green
   exit 0
 }
 
@@ -130,14 +130,14 @@ if ($Uninstall) {
 $SourceRoot = $PSScriptRoot
 $PluginManifestSrc = Join-Path $SourceRoot '.claude-plugin\plugin.json'
 if (-not (Test-Path $PluginManifestSrc)) {
-  throw "Cannot find .claude-plugin\plugin.json next to install.ps1. Run this script from the cczhbridge repository root."
+  throw "Cannot find .claude-plugin\plugin.json next to install.ps1. Run this script from the cc_zh_talk repository root."
 }
 
 $PluginManifest = Read-JsonFile -Path $PluginManifestSrc -Default @{}
 $Version = if ($PluginManifest.version) { [string]$PluginManifest.version } else { '0.1.0' }
 $CacheDir = Join-Path $CacheBaseDir $Version
 
-Write-Host "[cczhbridge] Installing $PluginId (v$Version)..." -ForegroundColor Cyan
+Write-Host "[cc_zh_talk] Installing $PluginId (v$Version)..." -ForegroundColor Cyan
 
 # 1. Copy plugin files to ~/.claude/local-mods/zh-en-bridge and plugin cache
 foreach ($dest in @($TargetDir, $CacheDir)) {
@@ -233,5 +233,5 @@ if (-not $hasAgy -and -not $hasCodex) {
 }
 
 Write-Host ""
-Write-Host "[cczhbridge] Installation complete!" -ForegroundColor Green
+Write-Host "[cc_zh_talk] Installation complete!" -ForegroundColor Green
 Write-Host "Restart Claude CLI or Claude Desktop (Code mode) and run /zh status to check." -ForegroundColor Green

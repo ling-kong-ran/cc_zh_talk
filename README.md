@@ -1,8 +1,8 @@
-# cczhbridge (`zh-en-bridge`)
+# cc_zh_talk
 
 [English](README_EN.md)
 
-一个用于 **Claude Code（同时支持 CLI 终端端 与 Claude Desktop 的 Code 模式）** 的原生 Mod 插件。
+一个用于 **Claude Code（同时支持 CLI 终端端 与 Claude Desktop 的 Code 模式）** 的原生 Mod 插件（插件 ID：`zh-en-bridge`）。
 
 它的核心目标很简单：**帮中文用户省 Token，同时保持中文阅读体验。**
 
@@ -61,7 +61,12 @@ Claude 模型推理（thinking / tool_use / text）
 
 ### 一键安装（推荐）
 
-克隆或下载本仓库后，在仓库根目录运行对应系统的安装脚本（自动复制源码、注册本地市场、写入缓存、备份 `settings.json` 并启用插件）：
+克隆本仓库后，在仓库根目录运行对应系统的安装脚本（自动复制源码、注册本地市场、写入缓存、备份 `settings.json` 并启用插件）：
+
+```bash
+git clone https://github.com/ling-kong-ran/cc_zh_talk.git
+cd cc_zh_talk
+```
 
 - **Windows (PowerShell)**：
   ```powershell
