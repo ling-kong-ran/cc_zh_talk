@@ -1,0 +1,6 @@
+{
+  "name": "zh-en-bridge",
+  "version": "0.1.0",
+  "description": "Translate Chinese prompts to English before sending to Claude and translate English text responses back to Chinese (skipping thinking/tool blocks) using agy -p or codex exec.",
+  "types": "./types/index.d.ts"
+}
