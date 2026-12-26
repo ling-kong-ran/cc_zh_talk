@@ -74,8 +74,8 @@
   </g>
 
   <text x="52" y="136" font-size="58" font-weight="800" fill="url(#titleGrad)" letter-spacing="-1.2" class="sans">cc_zh_talk</text>
-  <text x="54" y="174" font-size="18" font-weight="600" fill="#f1f5f9" class="sans">中文对话，英文推理省 Token，代码块与思考过程零干扰</text>
-  <text x="54" y="201" font-size="13.5" fill="#94a3b8" class="sans">Speak Chinese · Save Claude Tokens · Code-Block Safe · Zero Proxy or Patching</text>
+  <text x="54" y="174" font-size="17.5" font-weight="600" fill="#f1f5f9" class="sans">中文对话，英文推理防降智 · 省 Token · 代码块零干扰</text>
+  <text x="54" y="201" font-size="13" fill="#94a3b8" class="sans">Prevent Chinese Reasoning Degradation · Save Claude Tokens · Code-Block Safe</text>
 
   <!-- Feature Pills (generous width, right edge = 52 + 610 = 662 < 712) -->
   <g transform="translate(52, 222)">
@@ -122,7 +122,7 @@
 
       <!-- Step 2: Claude EN Reasoning -->
       <rect x="18" y="112" width="404" height="52" rx="9" fill="#12142b" stroke="#818cf8" stroke-opacity="0.65"/>
-      <text x="32" y="131" fill="#a5b4fc" font-size="10.5" font-weight="700" class="mono">CLAUDE (EN · SAVED TOKENS)</text>
+      <text x="32" y="131" fill="#a5b4fc" font-size="10.5" font-weight="700" class="mono">CLAUDE (EN · FULL IQ &amp; SAVED TOKENS)</text>
       <text x="32" y="150" fill="#e0e7ff" font-size="11.5" class="mono">thinking [skip] · tool_use [skip] · text [en]</text>
 
       <!-- Return link -->
