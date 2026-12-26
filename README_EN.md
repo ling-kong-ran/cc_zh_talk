@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://cdn.jsdelivr.net/gh/ling-kong-ran/cc_zh_talk@867aacb/assets/hero.svg" alt="cc_zh_talk — Native Chinese-English Bridge Mod for Claude Code" width="100%" />
+<img src="https://cdn.jsdelivr.net/gh/ling-kong-ran/cc_zh_talk@4135705/assets/hero.svg" alt="cc_zh_talk — Native Chinese-English Bridge Mod for Claude Code" width="100%" />
 
 <br />
 
@@ -10,7 +10,7 @@
 [![License](https://img.shields.io/badge/License-MIT-818cf8?style=for-the-badge&labelColor=0f172a)](LICENSE)
 
 <p>
-  <strong>Write in Chinese. Reason in English to save Claude tokens. Read back in Chinese.</strong><br />
+  <strong>Write in Chinese. Keep full English reasoning quality (no Chinese degradation) while saving tokens.</strong><br />
   Native Claude Code Mod (<code>zh-en-bridge</code>) · Zero Proxy · Zero Patching · Code-Block Safe
 </p>
 
@@ -28,13 +28,14 @@
 
 ## Highlights
 
+- **Avoid Chinese Reasoning Degradation & Save Tokens** — Translates Chinese prompts into concise English so Claude reasons at full coding quality while reducing input/output token usage (use `/zh reply-en on` if your `CLAUDE.md` forces Chinese replies).
 - **Native CLI & Desktop Mod** — Built on Claude Code's TSX Mod runtime (`hooks/register.tsx`). No local proxy, no `ANTHROPIC_BASE_URL` hack, no Electron patching.
 - **Text-Only, Code-Safe** — Strictly skips `thinking`, `redacted_thinking`, `tool_use`, and subagent turns; masks fenced/inline code, file paths, `@file` mentions, and URLs before translation.
 - **Warm Local Translators** — Persistent `agy` daemon eliminates cold boot (**3–5s, 0 Claude tokens**), with `codex` and built-in `haiku` (~1s) backends on tap.
 - **Adaptive UI & Fail-Safe** — In-place replacement (`ui`), bilingual cards (`placed`), or transcript rewrite (`rewrite`); 200-entry LRU cache with automatic pass-through on timeout or error.
 
 <div align="center">
-  <img src="https://cdn.jsdelivr.net/gh/ling-kong-ran/cc_zh_talk@867aacb/assets/pipeline.svg" alt="cc_zh_talk Translation Pipeline" width="100%" />
+  <img src="https://cdn.jsdelivr.net/gh/ling-kong-ran/cc_zh_talk@4135705/assets/pipeline.svg" alt="cc_zh_talk Translation Pipeline" width="100%" />
 </div>
 
 ---

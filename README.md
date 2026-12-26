@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://cdn.jsdelivr.net/gh/ling-kong-ran/cc_zh_talk@867aacb/assets/hero.svg" alt="cc_zh_talk — Native Chinese-English Bridge Mod for Claude Code" width="100%" />
+<img src="https://cdn.jsdelivr.net/gh/ling-kong-ran/cc_zh_talk@4135705/assets/hero.svg" alt="cc_zh_talk — Native Chinese-English Bridge Mod for Claude Code" width="100%" />
 
 <br />
 
@@ -10,7 +10,7 @@
 [![License](https://img.shields.io/badge/License-MIT-818cf8?style=for-the-badge&labelColor=0f172a)](LICENSE)
 
 <p>
-  <strong>中文输入省 Token，英文回复自动译回中文。</strong><br />
+  <strong>中文提问，全程英文推理防降智，自动译回中文展示并省 Token。</strong><br />
   原生 Claude Code Mod（<code>zh-en-bridge</code>）· 零反代 · 零魔改 · 代码块零破坏
 </p>
 
@@ -28,13 +28,14 @@
 
 ## 核心亮点
 
+- **防中文推理降智 & 省 Token** — 针对中文 prompt 容易触发模型代码理解与推理质量下降的痛点，自动将中文转为精简英文供 Claude 满血推理，同时显著节省双侧 Token（若 `CLAUDE.md` 强制中文回复，可开启 `/zh reply-en on`）。
 - **双端原生 Mod** — 基于 Claude Code 原生 TSX Mod 引擎，同时支持 CLI 终端与 Claude Desktop Code 模式，无需反代或修改 `ANTHROPIC_BASE_URL`。
 - **只译正文，零破坏代码** — 严格跳过 `thinking` / `redacted_thinking` / `tool_use` 与子代理消息；自动保护 fenced 代码块、行内代码、路径、`@file` 与 URL。
 - **常驻预热，秒级响应** — 默认 `agy` 后台守护进程免冷启动（3–5 秒，**0 Claude Token**），亦支持 `codex` 与极速内置 `haiku`（~1 秒）。
 - **自适应展示 & 容错降级** — 支持原地替换（`ui`）、双语对照卡片（`placed`）与直接改写（`rewrite`）；内置 200 条 LRU 缓存，失败或超时自动透传原文。
 
 <div align="center">
-  <img src="https://cdn.jsdelivr.net/gh/ling-kong-ran/cc_zh_talk@867aacb/assets/pipeline.svg" alt="cc_zh_talk Translation Pipeline" width="100%" />
+  <img src="https://cdn.jsdelivr.net/gh/ling-kong-ran/cc_zh_talk@4135705/assets/pipeline.svg" alt="cc_zh_talk Translation Pipeline" width="100%" />
 </div>
 
 ---
