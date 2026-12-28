@@ -472,12 +472,10 @@ function renderTranslationCard(
           label="收起"
           role="dismiss"
           onPress={() => dismissCard($, entry.id)}
-        >
-          收起
-        </Button>
+        />
       </Box>
       {typeof Markdown === 'function' ? (
-        <Markdown>{entry.zh}</Markdown>
+        <Markdown text={entry.zh} />
       ) : (
         <Text>{entry.zh}</Text>
       )}
