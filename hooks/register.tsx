@@ -20,8 +20,6 @@ import {
 } from './translator'
 
 const PLUGIN = 'zh-en-bridge'
-const COMMAND = 'zh'
-const CONFIG_KEY = 'config-v2'
 const MAX_STORED_TRANSLATIONS = 40
 
 const DEFAULT_CONFIG: BridgeConfig = {
@@ -108,7 +106,7 @@ function mergeConfig(raw: unknown): BridgeConfig {
 
 async function loadConfig($: Api): Promise<BridgeConfig> {
   try {
-    const stored = (await $.store.get(CONFIG_KEY)) ?? (await $.store.get('config-v1'))
+    const stored = (await $.store.get('config-v2')) ?? (await $.store.get('config-v1'))
     const merged = mergeConfig(stored)
     await update($, config, () => merged)
     return merged
@@ -122,7 +120,7 @@ async function saveConfig($: Api, patch: Partial<BridgeConfig>): Promise<BridgeC
   const nextCfg: BridgeConfig = { ...prev, ...patch }
   await update($, config, () => nextCfg)
   try {
-    await $.store.set(CONFIG_KEY, nextCfg)
+    await $.store.set('config-v2', nextCfg)
   } catch {
     // Keep in-memory state even if persistent store is unavailable.
   }
@@ -137,9 +135,14 @@ async function safeCwd($: Api): Promise<string | undefined> {
   }
 }
 
-async function safeEnv($: Api, name: string): Promise<string | undefined> {
+type BridgeEnvKey = 'USERPROFILE' | 'HOME' | 'LOCALAPPDATA'
+
+async function safeEnv($: Api, name: BridgeEnvKey): Promise<string | undefined> {
   try {
-    return await $.env.get(name)
+    // Claude Code's static mod scanner requires string literals in $.env.get(...).
+    if (name === 'USERPROFILE') return await $.env.get('USERPROFILE')
+    if (name === 'HOME') return await $.env.get('HOME')
+    return await $.env.get('LOCALAPPDATA')
   } catch {
     return undefined
   }
@@ -504,12 +507,12 @@ export const register: Register = on => {
     const cfg = await loadConfig($)
     try {
       await $.command.register({
-        name: COMMAND,
+        name: 'zh',
         description:
           'ZH↔EN token-saving bridge: on | off | backend <agy|codex|haiku> | model <id> | mode <ui|placed|rewrite> | daemon <status|restart|stop> | status',
       })
     } catch (error) {
-      void $.ui.toast(`zh-en-bridge: /${COMMAND} unavailable (${String(error)})`)
+      void $.ui.toast(`zh-en-bridge: /zh unavailable (${String(error)})`)
     }
     // Warm up the persistent agy daemon in the background so first prompt is fast.
     void warmupAgyDaemon($, cfg)
@@ -688,7 +691,7 @@ export const register: Register = on => {
     })
   })
 
-  on('command.run', { command: COMMAND }, async ($, e) => {
+  on('command.run', { command: 'zh' }, async ($, e) => {
     const parts = e.args.trim().split(/\s+/).filter(Boolean)
     const sub = (parts[0] ?? 'status').toLowerCase()
     const arg = parts.slice(1).join(' ').trim()
